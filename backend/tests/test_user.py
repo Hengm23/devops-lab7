@@ -74,12 +74,15 @@ def test_get_nonexistent_user(client):
     assert response.json() == {"detail": "User not found"}
 
 
-	
+def test_get_users(client):
+    created = client.post(
+        "/api/v1/users/",
+        json={"name": "Petr", "age": 25, "male": True}
+    )
 
+    assert created.status_code == 201
 
+    response = client.get("/api/v1/users/")
 
-
-
-
-
-
+    assert response.status_code == 200
+    assert any(user["name"] == "Petr" for user in response.json())
